@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Muskeee ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9ecf,#ffc7df);
+overflow-x:hidden;
+color:#fff;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+text-align:center;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+max-width:900px;
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:10px;
+width:220px;
+margin-top:15px;
+text-align:center;
+}
+
+button{
+margin-top:15px;
+padding:12px 24px;
+border:none;
+border-radius:30px;
+background:#ff4f8b;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.hidden{
+display:none;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+margin-top:30px;
+}
+
+.photo{
+width:220px;
+background:white;
+color:#333;
+padding:10px;
+border-radius:15px;
+}
+
+.photo img{
+width:100%;
+border-radius:10px;
+}
+
+.note-container{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:30px;
+}
+
+.heart{
+font-size:60px;
+cursor:pointer;
+transition:.3s;
+}
+
+.heart:hover{
+transform:scale(1.2);
+}
+
+.note{
+display:none;
+margin-top:10px;
+font-size:18px;
+}
+
+#scratch{
+background:#fff;
+border-radius:15px;
+touch-action:none;
+}
+
+.gift{
+font-size:120px;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-15px);}
+}
+
+.finalMessage{
+display:none;
+background:white;
+color:#333;
+padding:30px;
+border-radius:20px;
+margin-top:20px;
+max-width:900px;
+line-height:1.8;
+}
+
+audio{
+display:none;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PASSWORD -->
+<section id="login">
+<div class="card">
+<h1>🎁</h1>
+<h2>A Special Surprise is waiting for you, Muskeee ❤️</h2>
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<br>
+
+<button onclick="checkPassword()">Unlock</button>
+</div>
+</section>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+
+<section>
+<h1>🎂 Happy Birthday, Muskeee! 🥳❤️</h1>
+
+<div class="card">
+<p>
+Today is all about you ❤️<br>
+Get ready for a small journey filled with memories,
+love and surprises.
+</p>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section>
+<h1>📸 Our Beautiful Memories</h1>
+
+<div class="gallery">
+
+<div class="photo">
+<img src="photo1.jpg">
+<p>You & Me ❤️</p>
+</div>
+
+<div class="photo">
+<img src="photo2.jpg">
+<p>My Peace 🌸</p>
+</div>
+
+<div class="photo">
+<img src="photo3.jpg">
+<p>My Happiness 💜</p>
+</div>
+
+<div class="photo">
+<img src="photo4.jpg">
+<p>Forever Us ✨</p>
+</div>
+
+<div class="photo">
+<img src="photo5.jpg">
+<p>My Everything 💖</p>
+</div>
+
+</div>
+</section>
+
+<!-- NOTES -->
+<section>
+<h1>💌 Hidden Love Notes</h1>
+
+<div class="note-container">
+
+<div>
+<div class="heart" onclick="toggleNote('n1')">❤️</div>
+<div class="note" id="n1">Forever my batata 😘</div>
+</div>
+
+<div>
+<div class="heart" onclick="toggleNote('n2')">❤️</div>
+<div class="note" id="n2">You are my safe place ❤️</div>
+</div>
+
+<div>
+<div class="heart" onclick="toggleNote('n3')">❤️</div>
+<div class="note" id="n3">Thank you for staying with me 🌹</div>
+</div>
+
+<div>
+<div class="heart" onclick="toggleNote('n4')">❤️</div>
+<div class="note" id="n4">My favorite person forever 🫶🏻</div>
+</div>
+
+<div>
+<div class="heart" onclick="toggleNote('n5')">❤️</div>
+<div class="note" id="n5">You make life beautiful ✨</div>
+</div>
+
+</div>
+</section>
+
+<!-- SCRATCH -->
+<section>
+<h1>✨ Scratch & Reveal ✨</h1>
+
+<canvas id="scratch" width="350" height="180"></canvas>
+
+<p style="margin-top:15px;">
+You are one of the best things that ever happened to me ❤️
+</p>
+</section>
+
+<!-- GIFT -->
+<section>
+
+<h1>🎁 Final Surprise 🎁</h1>
+
+<div class="gift" onclick="showGift()">
+🎁
+</div>
+
+<div class="finalMessage" id="giftMessage">
+
+<h2>Happy Birthday, Muskeee! 🥳❤️</h2>
+
+<br>
+
+<p>
+
+Looking back, I can’t believe it’s already been over a year since you walked into my life and completely changed it. You are so incredibly special to me, and nothing in this world could ever alter that.
+
+<br><br>
+
+I know we’ve had our fights, and I know things haven’t always been easy, but absolutely no failure or misunderstanding can ever change how deeply I love you. No matter how messy things get, I have absolute faith in you. I know you have the strength to turn any situation into something beautiful, and I want you to remember that you never have to do it alone.
+
+<br><br>
+
+I am here for you, standing by your side through it all, always and forever.
+
+<br><br>
+
+<b>
+I love you so much, my batata, kalii, ratali,
+and fuska baby...😘🫶🏻
+</b>
+
+<br><br>
+
+❤️ Forever Yours ❤️
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+let pass=document.getElementById("password").value;
+
+if(pass==="2505"){
+document.getElementById("login").style.display="none";
+document.getElementById("main").classList.remove("hidden");
+}
+else{
+alert("Wrong Password ❤️");
+}
+}
+
+function playMusic(){
+document.getElementById("music").play();
+}
+
+function toggleNote(id){
+
+let note=document.getElementById(id);
+
+note.style.display=
+note.style.display==="block"
+? "none"
+: "block";
+}
+
+function showGift(){
+document.getElementById("giftMessage").style.display="block";
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+}
+
+const canvas=document.getElementById("scratch");
+const ctx=canvas.getContext("2d");
+
+ctx.fillStyle="#ff4f8b";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+ctx.font="24px Arial";
+ctx.fillText("Scratch Here ❤️",80,95);
+
+let drawing=false;
+
+function scratch(e){
+
+if(!drawing) return;
+
+let rect=canvas.getBoundingClientRect();
+
+let x=(e.clientX||e.touches[0].clientX)-rect.left;
+let y=(e.clientY||e.touches[0].clientY)-rect.top;
+
+ctx.globalCompositeOperation="destination-out";
+
+ctx.beginPath();
+ctx.arc(x,y,20,0,Math.PI*2);
+ctx.fill();
+}
+
+canvas.addEventListener("mousedown",()=>drawing=true);
+canvas.addEventListener("mouseup",()=>drawing=false);
+canvas.addEventListener("mousemove",scratch);
+
+canvas.addEventListener("touchstart",()=>drawing=true);
+canvas.addEventListener("touchend",()=>drawing=false);
+canvas.addEventListener("touchmove",scratch);
+
+</script>
+
+</body>
+</html>
